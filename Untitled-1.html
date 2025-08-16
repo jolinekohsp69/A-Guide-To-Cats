@@ -1,0 +1,384 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cats — A Simple Page</title>
+  <style>
+    :root{
+      --bg:#f8f9fb;          /* light neutral background */
+      --text:#1b1b1b;
+      --muted:#555;
+      --card:#ffffff;
+      --line:#d0d0d0;
+      --brand:#f25c54;       /* coral red accent */
+      --brand2:#3da9fc;      /* sky blue accent */
+      --brand3:#7fc97f;      /* green accent */
+      --radius:10px;
+      --shadow:0 2px 6px rgba(0,0,0,.08);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, sans-serif;
+      background:linear-gradient(135deg, #f8f9fb, #eef5ff 60%, #fdf7ff);
+      color:var(--text); line-height:1.6;
+    }
+    a{color:var(--brand); text-decoration:none}
+    a:hover{text-decoration:underline}
+    img{max-width:100%; display:block; border-radius:6px}
+    .container{width:min(980px, 92%); margin-inline:auto}
+
+    header{
+      position:sticky; top:0; z-index:10;
+      background:#ffffffee; backdrop-filter: blur(4px);
+      border-bottom:2px solid var(--brand2);
+    }
+    .nav{display:flex; gap:16px; align-items:center; justify-content:space-between; padding:10px 0}
+    .brand{font-weight:700; color:var(--brand)}
+    nav a{color:inherit; padding:6px 10px; border-radius:6px}
+    nav a:hover{background:#f3f3f3}
+
+    .hero{padding:56px 0 24px; background:linear-gradient(90deg, var(--brand2) 0%, var(--brand3) 100%); color:#fff; text-align:center;}
+    h1{font-size:clamp(28px,4.6vw,44px); line-height:1.15; margin:0 0 10px}
+    .lead{color:#fdfdfd; max-width:720px; margin:0 auto}
+    .cta{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; justify-content:center}
+    .btn{border:1px solid #fff; background:transparent; padding:10px 14px; border-radius:8px; cursor:pointer; color:#fff}
+    .btn.primary{background:#fff; color:var(--brand)}
+
+    section{padding:42px 0}
+    h2{font-size:clamp(20px,3vw,28px); margin:0 0 6px; color:var(--brand)}
+    .sub{color:var(--muted); margin:0 0 18px}
+
+    .grid{display:grid; gap:16px; grid-template-columns:repeat(12,1fr)}
+    .card{grid-column:span 12; background:var(--card); border:2px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); transition:.2s}
+    .card:hover{border-color:var(--brand2); transform:translateY(-3px)}
+    .title{font-weight:600; margin:0 0 4px; color:var(--brand2)}
+    .desc{color:var(--muted); margin:0}
+    @media (min-width:720px){
+      .span-4{grid-column:span 4}
+      .span-6{grid-column:span 6}
+    }
+
+    footer{border-top:2px solid var(--brand3); padding:20px 0 48px; color:var(--muted); background:#f0f3f6; text-align:center;}
+
+    form{display:grid; gap:12px; max-width:520px; margin:auto}
+    label{font-weight:600}
+    input, textarea{width:100%; padding:10px 12px; border-radius:8px; background:#fff; border:1px solid var(--line)}
+    button{background:var(--brand); color:#fff; border:none; padding:10px 14px; border-radius:8px; cursor:pointer}
+    button:hover{background:var(--brand2)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Cats</div>
+      <nav aria-label="Primary">
+        <a href="#breeds">Breeds</a>
+        <a href="#care">Care</a>
+        <a href="#adopt">Adopt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>A short guide to cats</h1>
+        <p class="lead">This page keeps things simple: a few common breeds, basic care notes, and how to start an adoption.</p>
+        <div class="cta">
+          <a class="btn primary" href="#breeds">See breeds</a>
+          <a class="btn" href="#care">Care basics</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="breeds">
+      <div class="container">
+        <h2>Common breeds</h2>
+        <p class="sub">Short, practical descriptions—no fluff.</p>
+        <div class="grid">
+          <article class="card span-4">
+            <h3 class="title">Persian</h3>
+            <p class="desc">Quiet and gentle. Needs daily coat brushing.</p>
+          </article>
+          <article class="card span-4">
+            <h3 class="title">Siamese</h3>
+            <p class="desc">Social and talkative. Enjoys human company.</p>
+          </article>
+          <article class="card span-4">
+            <h3 class="title">Maine Coon</h3>
+            <p class="desc">Large, friendly, and playful. Suits families.</p>
+          </article>
+          <article class="card span-6">
+            <h3 class="title">Bengal</h3>
+            <p class="desc">Active and curious. Needs regular play time.</p>
+          </article>
+          <article class="card span-6">
+            <h3 class="title">British Shorthair</h3>
+            <p class="desc">Calm and sturdy. Low‑maintenance coat.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="care">
+      <div class="container">
+        <h2>Care basics</h2>
+        <p class="sub">What most cats need to stay healthy and content.</p>
+        <div class="grid">
+          <article class="card span-6">
+            <h3 class="title">Daily needs</h3>
+            <ul class="desc">
+              <li>Clean water and a balanced diet.</li>
+              <li>Play sessions (10–15 minutes) for exercise.</li>
+              <li>Clean litter box; scoop once or twice a day.</li>
+            </ul>
+          </article>
+          <article class="card span-6">
+            <h3 class="title">Health & grooming</h3>
+            <ul class="desc">
+              <li>Annual vet checks and vaccinations.</li>
+              <li>Regular brushing (more for long‑hair breeds).</li>
+              <li>Provide a scratching post to protect furniture.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="adopt">
+      <div class="container">
+        <h2>Adoption</h2>
+        <p class="sub">Send a note. A shelter or foster can guide the next steps.</p>
+        <form onsubmit="handleSubmit(event)">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required />
+          </div>
+          <div>
+            <label for="msg">Your note</label>
+            <textarea id="msg" name="message" rows="4" placeholder="Tell us a bit about your home and schedule" required></textarea>
+          </div>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      alert("Thanks! We'll be in touch soon.");
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const el=document.querySelector(a.getAttribute('href'));
+        if(el){e.preventDefault(); el.scrollIntoView({behavior:'smooth'});} 
+      });
+    });
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
+ -->
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cats — A Simple Page</title>
+  <style>
+    :root{
+      --bg:#f9f7fb;          /* soft lavender background */
+      --text:#1b1b1b;
+      --muted:#555;
+      --card:#ffffff;
+      --line:#d0d0d0;
+      --brand:#e75480;       /* pink */
+      --brand2:#3da9fc;      /* blue */
+      --brand3:#9b59b6;      /* purple */
+      --radius:10px;
+      --shadow:0 2px 6px rgba(0,0,0,.08);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, sans-serif;
+      background:linear-gradient(135deg, #f9f7fb, #f2e9fb 60%, #fdf7ff);
+      color:var(--text); line-height:1.6;
+    }
+    a{color:var(--brand); text-decoration:none}
+    a:hover{text-decoration:underline}
+    img{max-width:100%; display:block; border-radius:6px}
+    .container{width:min(980px, 92%); margin-inline:auto}
+
+    header{
+      position:sticky; top:0; z-index:10;
+      background:#ffffffee; backdrop-filter: blur(4px);
+      border-bottom:2px solid var(--brand2);
+    }
+    .nav{display:flex; gap:16px; align-items:center; justify-content:space-between; padding:10px 0}
+    .brand{font-weight:700; color:var(--brand3)}
+    nav a{color:inherit; padding:6px 10px; border-radius:6px}
+    nav a:hover{background:#f3f3f3}
+
+    .hero{padding:56px 0 24px; background:linear-gradient(90deg, var(--brand) 0%, var(--brand2) 50%, var(--brand3) 100%); color:#fff; text-align:center;}
+    h1{font-size:clamp(28px,4.6vw,44px); line-height:1.15; margin:0 0 10px}
+    .lead{color:#fdfdfd; max-width:720px; margin:0 auto}
+    .cta{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; justify-content:center}
+    .btn{border:1px solid #fff; background:transparent; padding:10px 14px; border-radius:8px; cursor:pointer; color:#fff}
+    .btn.primary{background:#fff; color:var(--brand3)}
+
+    section{padding:42px 0}
+    h2{font-size:clamp(20px,3vw,28px); margin:0 0 6px; color:var(--brand)}
+    .sub{color:var(--muted); margin:0 0 18px}
+
+    .grid{display:grid; gap:16px; grid-template-columns:repeat(12,1fr)}
+    .card{grid-column:span 12; background:var(--card); border:2px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); transition:.2s}
+    .card:hover{border-color:var(--brand3); transform:translateY(-3px)}
+    .title{font-weight:600; margin:0 0 4px; color:var(--brand2)}
+    .desc{color:var(--muted); margin:0}
+    @media (min-width:720px){
+      .span-4{grid-column:span 4}
+      .span-6{grid-column:span 6}
+    }
+
+    footer{border-top:2px solid var(--brand); padding:20px 0 48px; color:var(--muted); background:#f7f1fa; text-align:center;}
+
+    form{display:grid; gap:12px; max-width:520px; margin:auto}
+    label{font-weight:600}
+    input, textarea{width:100%; padding:10px 12px; border-radius:8px; background:#fff; border:1px solid var(--line)}
+    button{background:var(--brand2); color:#fff; border:none; padding:10px 14px; border-radius:8px; cursor:pointer}
+    button:hover{background:var(--brand3)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Cats</div>
+      <nav aria-label="Primary">
+        <a href="#breeds">Breeds</a>
+        <a href="#care">Care</a>
+        <a href="#adopt">Adopt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>A short guide to cats</h1>
+        <div class="cta">
+          <a class="btn primary" href="#breeds">See breeds</a>
+          <a class="btn" href="#care">Care basics</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="breeds">
+      <div class="container">
+        <h2>Common breeds</h2>
+        <div class="grid">
+          <article class="card span-4">
+            <h3 class="title">Persian</h3>
+            <p class="desc">Quiet and gentle. Needs daily coat brushing.</p>
+          </article>
+          <article class="card span-4">
+            <h3 class="title">Siamese</h3>
+            <p class="desc">Social and talkative. Enjoys human company.</p>
+          </article>
+          <article class="card span-4">
+            <h3 class="title">Maine Coon</h3>
+            <p class="desc">Large, friendly, and playful. Suits families.</p>
+          </article>
+          <article class="card span-6">
+            <h3 class="title">Bengal</h3>
+            <p class="desc">Active and curious. Needs regular play time.</p>
+          </article>
+          <article class="card span-6">
+            <h3 class="title">British Shorthair</h3>
+            <p class="desc">Calm and sturdy. Low‑maintenance coat.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="care">
+      <div class="container">
+        <h2>Care basics</h2>
+        <div class="grid">
+          <article class="card span-6">
+            <h3 class="title">Daily needs</h3>
+            <ul class="desc">
+              <li>Clean water and a balanced diet.</li>
+              <li>Play sessions (10–15 minutes) for exercise.</li>
+              <li>Clean litter box; scoop once or twice a day.</li>
+            </ul>
+          </article>
+          <article class="card span-6">
+            <h3 class="title">Health & grooming</h3>
+            <ul class="desc">
+              <li>Annual vet checks and vaccinations.</li>
+              <li>Regular brushing (more for long‑hair breeds).</li>
+              <li>Provide a scratching post to protect furniture.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="adopt">
+      <div class="container">
+        <h2>Adoption</h2>
+        <p class="sub">Send a note. A shelter or foster can guide the next steps.</p>
+        <form onsubmit="handleSubmit(event)">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required />
+          </div>
+          <div>
+            <label for="msg">Your note</label>
+            <textarea id="msg" name="message" rows="4" placeholder="Tell us a bit about your home and schedule" required></textarea>
+          </div>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>© <span id="year"></span> Cats. Joline Koh</small>
+    </div>
+  </footer>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      alert("Thanks! We'll be in touch soon.");
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const el=document.querySelector(a.getAttribute('href'));
+        if(el){e.preventDefault(); el.scrollIntoView({behavior:'smooth'});} 
+      });
+    });
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
+
+
